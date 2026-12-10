@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="linen">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexander Huamanchumo — Backend Developer | Java, Spring Boot &amp; AWS</title>
+    <meta name="description" content="Portafolio de Alexander Saul Huamanchumo Gordillo. Backend Developer especializado en Java, Spring Boot, Microservicios y AWS.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <link rel="stylesheet" href="./css/styles.css?v=3">
+</head>
+<body>
+    <!-- Floating Navigation Pill -->
+    <header class="site-header">
+        <nav class="nav-pill" aria-label="Navegación principal">
+            <a href="#cap-hero" class="nav-brand">
+                <span class="brand-monogram">AH</span>
+                <span class="brand-name">Alexander H.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#cap-experiencia" class="nav-link"><span class="mono">01.</span> Experiencia</a>
+                <a href="#cap-stack" class="nav-link"><span class="mono">02.</span> Stack</a>
+                <a href="#cap-proyectos" class="nav-link"><span class="mono">03.</span> Proyectos</a>
+                <a href="#cap-formacion" class="nav-link"><span class="mono">04.</span> Credenciales</a>
+            </div>
+
+            <button type="button" id="copyEmailNavBtn" class="nav-contact-btn mono" data-email="alexandersaul2604@gmail.com">
+                ✉ Contactar
+            </button>
+        </nav>
+    </header>
+
+    <!-- ===================================================================
+         CAPÍTULO 00: HERO & RETRATO (Fondo: Warm Linen #F6F3EC)
+         =================================================================== -->
+    <section id="cap-hero" class="chapter chapter-linen">
+        <div class="container hero-layout">
+            <div class="hero-content">
+                <div class="hero-badges">
+                    <span class="availability-pill">
+                        <span class="pulse-dot"></span>
+                        Disponible • Remoto
+                    </span>
+                    <span class="location-pill mono">📍 Trujillo, Perú</span>
+                </div>
+
+                <h1 class="hero-name">
+                    Alexander Saul<br>
+                    <em>Huamanchumo Gordillo</em>
+                </h1>
+
+                <p class="hero-profession mono">
+                    BACKEND DEVELOPER &nbsp;•&nbsp; JAVA, SPRING BOOT &amp; AWS
+                </p>
+
+                <p class="hero-summary">
+                    Diseño e implemento arquitecturas de microservicios escalables con <strong>Java, Spring Boot y AWS</strong> para sistemas financieros y empresariales de alto volumen.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="mailto:alexandersaul2604@gmail.com?subject=Oportunidad%20Backend%20-%20Solicitud%20de%20CV" id="downloadCvBtn" class="btn btn-primary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                        <span>Descargar CV</span>
+                    </a>
+
+                    <a href="https://github.com/alexander2604gg" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                        <i class="devicon-github-original"></i>
+                        <span>GitHub</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/alexhuamanchumo" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                        <i class="devicon-linkedin-plain"></i>
+                        <span>LinkedIn</span>
+                    </a>
+
+                    <button type="button" id="copyEmailHeroBtn" class="btn btn-pastel mono" data-email="alexandersaul2604@gmail.com" title="Copiar correo electrónico">
+                        <span id="copyEmailHeroText">alexandersaul2604@gmail.com</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Portrait Visual Column -->
+            <div class="hero-portrait-col">
+                <div class="portrait-frame-wrapper">
+                    <div class="portrait-backdrop-pastel"></div>
+                    <div class="portrait-backdrop-mocha"></div>
+                    <figure class="portrait-card">
+                        <img
+                            src="./assets/profile.jpg?v=3"
+                            onerror="this.onerror=null; this.src='./assets/profile-placeholder.svg';"
+                            alt="Fotografía profesional de Alexander Saul Huamanchumo Gordillo"
+                            class="portrait-img"
+                        >
+                        <figcaption class="portrait-caption">
+                            <span class="caption-role mono">BACKEND DEVELOPER • JAVA &amp; AWS</span>
+                            <span class="caption-cert">☁️ AWS Certified AI Practitioner</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================
+         CAPÍTULO 01: EXPERIENCIA PROFESIONAL — LÍNEA DE TIEMPO COLORIDA
+         =================================================================== -->
+    <section id="cap-experiencia" class="chapter chapter-experience">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-num mono">CAPÍTULO 01 / EXPERIENCIA PROFESIONAL</span>
+                <h2 class="chapter-title">Trayectoria &amp; Proyectos Empresariales</h2>
+            </div>
+
+            <!-- Tarjeta Principal de la Empresa: SINTAD -->
+            <div class="company-showcase-card">
+                <div class="company-top-bar">
+                    <div class="company-identity">
+                        <div class="company-avatar">S</div>
+                        <div>
+                            <div class="company-title-row">
+                                <h3 class="company-title serif">Sintad</h3>
+                                <span class="company-sector-badge">ERP Comercio Exterior</span>
+                            </div>
+                            <p class="company-position">Desarrollador Backend</p>
+                        </div>
+                    </div>
+
+                    <div class="company-meta-pills">
+                        <span class="meta-pill pill-date mono">📅 Diciembre 2024 — Actualidad</span>
+                        <span class="meta-pill pill-location mono">📍 Lima, Perú</span>
+                        <span class="meta-pill pill-remote mono">🌐 100% Remoto</span>
+                    </div>
+                </div>
+
+                <!-- Resumen de Impacto en Pasteles Vibrantes -->
+                <div class="impact-ribbons">
+                    <div class="impact-ribbon ribbon-blue">
+                        <span class="ribbon-num serif">4 Devs</span>
+                        <span class="ribbon-text">Liderazgo técnico del equipo</span>
+                    </div>
+                    <div class="impact-ribbon ribbon-emerald">
+                        <span class="ribbon-num serif">-60%</span>
+                        <span class="ribbon-text">Reducción en tiempos de respuesta</span>
+                    </div>
+                    <div class="impact-ribbon ribbon-amber">
+                        <span class="ribbon-num serif">10% → 90%</span>
+                        <span class="ribbon-text">Cobertura de pruebas unitarias</span>
+                    </div>
+                </div>
+
+                <!-- LÍNEA DE TIEMPO VERTICAL DE PROYECTOS DENTRO DE SINTAD -->
+                <div class="company-projects-timeline">
+                    <div class="timeline-vertical-line"></div>
+
+                    <!-- PROYECTO 1: SUMAX BANCOS -->
+                    <article class="timeline-project-item active-project">
+                        <div class="timeline-dot dot-blue">
+                            <span>01</span>
+                        </div>
+
+                        <div class="timeline-project-card">
+                            <div class="tp-header">
+                                <div>
+                                    <span class="tp-kicker mono">PROYECTO 01 • NÚCLEO FINANCIERO DEL ERP SUMAX</span>
+                                    <h4 class="tp-title serif">Sumax Bancos</h4>
+                                </div>
+                                <span class="tp-period mono">Dic 2024 — Actualidad</span>
+                            </div>
+
+                            <!-- Explicación clara de negocio para el reclutador -->
+                            <p class="tp-business-intro">
+                                Módulo central encargado de toda la <strong>gestión bancaria y operaciones financieras</strong> del ERP Sumax para empresas de comercio exterior: administración de cuentas corrientes, solicitudes de pago, procesos tributarios de <strong>detracción y retención</strong>, e integración en tiempo real con el resto del ecosistema empresarial.
+                            </p>
+
+                            <!-- Sub-Timeline Visual & Colorido del Proyecto (Interactivo) -->
+                            <div class="project-phases-label mono">
+                                HAZ CLIC EN CADA PILAR DEL PROYECTO PARA EXPLORAR QUÉ CONSTRUIMOS:
+                            </div>
+
+                            <div class="colorful-timeline-track">
+                                <!-- Paso 1: Core Financiero, Detracciones y Retenciones -->
+                                <button type="button" class="phase-node phase-blue active" data-phase="0">
+                                    <div class="phase-node-top">
+                                        <span class="phase-badge mono">01 • CORE BANCARIO</span>
+                                        <span class="phase-icon">🏦</span>
+                                    </div>
+                                    <h5 class="phase-title">Operaciones Financieras, Detracciones y Retenciones</h5>
+                                    <p class="phase-short">Pagos, cuentas corrientes, procesos tributarios y liderazgo de 4 desarrolladores.</p>
+                                </button>
+
+                                <!-- Paso 2: Comunicación entre Microservicios -->
+                                <button type="button" class="phase-node phase-amber" data-phase="1">
+                                    <div class="phase-node-top">
+                                        <span class="phase-badge mono">02 • MICROSERVICIOS</span>
+                                        <span class="phase-icon">🔄</span>
+                                    </div>
+                                    <h5 class="phase-title">Integración con Ventas, Compras y Contabilidad</h5>
+                                    <p class="phase-short">Comunicación síncrona y asíncrona entre módulos del ERP con Feign y AWS SQS.</p>
+                                </button>
+
+                                <!-- Paso 3: Tiempo Real & Concurrencia -->
+                                <button type="button" class="phase-node phase-emerald" data-phase="2">
+                                    <div class="phase-node-top">
+                                        <span class="phase-badge mono">03 • TIEMPO REAL &amp; REDIS</span>
+                                        <span class="phase-icon">⚡</span>
+                                    </div>
+                                    <h5 class="phase-title">Saldos en Vivo (AppSync) y Bloqueos en Redis</h5>
+                                    <p class="phase-short">Actualización instantánea de cuentas corrientes y protección de pagos concurrentes.</p>
+                                </button>
+
+                                <!-- Paso 4: Optimización y Calidad -->
+                                <button type="button" class="phase-node phase-coral" data-phase="3">
+                                    <div class="phase-node-top">
+                                        <span class="phase-badge mono">04 • IMPACTO &amp; CALIDAD</span>
+                                        <span class="phase-icon">🚀</span>
+                                    </div>
+                                    <h5 class="phase-title">Optimización (-60% Tiempo) y Testing (90%)</h5>
+                                    <p class="phase-short">Aceleración de inserciones masivas, pagos y refactorización con SonarQube.</p>
+                                </button>
+                            </div>
+
+                            <!-- Panel Visual Desplegado del Pilar Seleccionado -->
+                            <div id="phaseDetailBox" class="phase-detail-box theme-blue">
+                                <div class="phase-detail-grid">
+                                    <div class="phase-detail-copy">
+                                        <span id="phaseDetailTag" class="phase-detail-tag mono">PILAR 01 • NÚCLEO DE NEGOCIO</span>
+                                        <h5 id="phaseDetailTitle" class="phase-detail-title serif">
+                                            Operaciones Financieras, Detracciones y Retenciones
+                                        </h5>
+                                        <p id="phaseDetailDesc" class="phase-detail-desc">
+                                            Lideré técnicamente a un equipo de 4 desarrolladores en la construcción de los flujos bancarios principales del ERP: gestión de cuentas corrientes, solicitudes de pago, inserciones masivas y el cálculo/procesamiento de detracciones y retenciones.
+                                        </p>
+                                        <div id="phaseDetailPills" class="phase-detail-pills"></div>
+                                    </div>
+
+                                    <div id="phaseDetailVisual" class="phase-detail-visual">
+                                        <!-- Diagrama visual inyectado por JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Espacio visual en la línea de tiempo listo para tu Proyecto 02 en Sintad -->
+                    <article class="timeline-project-item upcoming-project">
+                        <div class="timeline-dot dot-sand">
+                            <span>02</span>
+                        </div>
+                        <div class="upcoming-project-placeholder">
+                            <span class="mono">PRÓXIMO PROYECTO EN SINTAD</span>
+                            <p>Espacio listo en la línea de tiempo para agregar el segundo proyecto en cuanto lo redactes.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================
+         CAPÍTULO 02: STACK TECNOLÓGICO VISUAL (Fondo: Azul Pastel #E5EFF4)
+         =================================================================== -->
+    <section id="cap-stack" class="chapter chapter-pastel-blue">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-num mono">CAPÍTULO 02 / STACK TECNOLÓGICO</span>
+                <div class="stack-header-flex">
+                    <h2 class="chapter-title">Herramientas &amp; Ecosistema</h2>
+                    <div id="stackSpotlight" class="stack-spotlight">
+                        <span id="spotlightName" class="mono spotlight-name">Pasa el cursor sobre un logo</span>
+                        <span id="spotlightUsage" class="spotlight-usage">Explora cómo aplico cada tecnología en entornos empresariales reales.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="logo-categories">
+                <!-- Group 1: Backend & Core -->
+                <div class="logo-group">
+                    <h3 class="logo-group-title mono">01. BACKEND &amp; ARQUITECTURA</h3>
+                    <div class="logo-tiles-grid">
+                        <button type="button" class="logo-tile" data-name="Java" data-desc="Lenguaje principal para microservicios financieros, concurrencia y programación reactiva.">
+                            <i class="devicon-java-plain colored"></i>
+                            <span>Java</span>
+                        </button>
+                        <button type="button" class="logo-tile" data-name="Spring Boot" data-desc="Desarrollo de microservicios empresariales con arquitectura hexagonal y patrones Strategy/Factory.">
+                            <i class="devicon-spring-original colored"></i>
+                            <span>Spring Boot</span>
+                        </button>
+                        <button type="button" class="logo-tile" data-name="Spring WebFlux" data-desc="Programación reactiva no bloqueante (Mono, Flux, Sinks.Many, Server-Sent Events y R2DBC).">
+                            <i class="devicon-spring-original colored"></i>
+                            <span>WebFlux</span>
+                        </button>
+                        <button type="button" class="logo-tile" data-name="Spring Cloud &amp; OpenFeign" data-desc="Comunicación declarativa e integración distribuida entre módulos de Ventas, Compras y Bancos.">
+                            <i class="devicon-spring-original colored"></i>
+                            <span>Spring Cloud / Feign</span>
+                        </button>
+                        <button type="button" class="logo-tile" data-name="Spring Security" data-desc="Autenticación, autorización y protección de APIs REST empresariales (Certificado).">
+                            <i class="devicon-spring-original colored"></i>
+                            <span>Spring Security</span>
+                        </button>
+                        <button type="button" class="logo-tile" data-name="Spring AI" data-desc="Integración de modelos OpenAI y Claude para evaluación inteligente de CVs y diagnóstico SRE.">
+                            <span class="custom-svg-icon">🤖</span>
+                            <span>Spring AI</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Group 2: Cloud & DevOps -->
+                <div class="logo-group">
+                    <h3 class="logo-group-title mono">02. CLOUD (AWS) &amp; DEVOPS</h3>
+                    <div class="logo-tiles-grid">
+                        <button type="button" class="logo-tile" data-name="AWS SQS" data-desc="Colas de mensajería asíncrona para ingesta desacoplada entre Ventas, Compras y Contabilidad.">
+                            <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
+                            <span>AWS SQS</span>
+                        </button>
+                        <button type="button" class="logo-tile" data-name="AWS AppSync" data-desc="Actualización de saldos bancarios en tiempo real sin necesidad de recargar la página.">
+                            <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
+                            <span>AWS AppSync</span>
+                        </button>
+                        <button type="button" class="logo-tile" data-name="AWS Textract / S3 / ECS / RDS" data-desc="Extracción OCR estructurada de documentos PDF/Word, almacenamiento S3 y despliegue ECS/RDS.">
+                            <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
+                            <span>Textract • ECS • S3</span>
+                        </button>
+                        <button type="button" class="logo-tile" data-name="Docker" data-desc="Contenerización de microservicios y creación de entornos reproducibles.">
+                            <i class="devicon-docker-plain colored"></i>
+                            <span>Docker</span>
+                        </button>
+                        <button type="button" class="logo-tile" data-name="Git" data-desc="Gestión de versiones, revisión de Pull Requests y liderazgo técnico de equipo.">
+                            <i class="devicon-git-plain colored"></i>
+                            <span>Git</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Group 3: Databases & Testing -->
+                <div class="logo-group">
+                    <h3 class="logo-group-title mono">03. DATOS, CONCURRENCIA &amp; CALIDAD</h3>
+                    <div class="logo-tiles-grid">
+                        <button type="button" class="logo-tile" data-name="PostgreSQL" data-desc="Optimización de consultas transaccionales e inserciones masivas en Sumax Bancos.">
+                            <i class="devicon-postgresql-plain colored"></i>
+                            <span>PostgreSQL</span>
+                        </button>
+                        <button type="button" class="logo-tile" data-name="Redis" data-desc="Módulo reutilizable de bloqueo distribuido (Distributed Locks) para alta concurrencia.">
+                            <i class="devicon-redis-plain colored"></i>
+                            <span>Redis</span>
+                        </button>
+                        <button type="button" class="logo-tile" data-name="JUnit 5 &amp; Mockito" data-desc="Incremento de cobertura de pruebas unitarias del 10% al 90% en componentes core.">
+                            <i class="devicon-junit-plain colored"></i>
+                            <span>JUnit &amp; Mockito</span>
+                        </button>
+                        <button type="button" class="logo-tile" data-name="SonarQube" data-desc="Refactorización de código legacy y reducción de complejidad cognitiva.">
+                            <i class="devicon-sonarqube-original colored"></i>
+                            <span>SonarQube</span>
+                        </button>
+                        <button type="button" class="logo-tile" data-name="Angular" data-desc="Integración frontend con servicios backend y suscripciones en tiempo real.">
+                            <i class="devicon-angular-plain colored"></i>
+                            <span>Angular</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================
+         CAPÍTULO 03: PROYECTOS PERSONALES (Fondo: Arena Cálida #EAE2D3)
+         =================================================================== -->
+    <section id="cap-proyectos" class="chapter chapter-sand">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-num mono">CAPÍTULO 03 / PROYECTOS PERSONALES</span>
+                <h2 class="chapter-title">Ingeniería Aplicada &amp; Arquitectura</h2>
+            </div>
+
+            <div class="visual-projects-grid">
+                <!-- Project 1: Evaluador de CVs con IA -->
+                <article class="v-project-card">
+                    <div class="v-project-graphic graphic-mocha">
+                        <div class="graphic-top-badges">
+                            <span class="status-chip chip-dev mono">⚡ EN DESARROLLO ACTIVO</span>
+                            <span class="mono graphic-stack-label">SPRING AI + AWS TEXTRACT</span>
+                        </div>
+
+                        <div class="visual-flow-nodes">
+                            <div class="vf-node">
+                                <span class="vf-icon">📄</span>
+                                <span class="vf-title">CV (PDF/Word)</span>
+                                <span class="vf-sub mono">AWS S3</span>
+                            </div>
+                            <span class="vf-arrow">──►</span>
+                            <div class="vf-node vf-highlight">
+                                <span class="vf-icon">🔍</span>
+                                <span class="vf-title">AWS Textract</span>
+                                <span class="vf-sub mono">Extracción OCR</span>
+                            </div>
+                            <span class="vf-arrow">──►</span>
+                            <div class="vf-node vf-highlight">
+                                <span class="vf-icon">🧠</span>
+                                <span class="vf-title">Spring AI</span>
+                                <span class="vf-sub mono">OpenAI / Claude</span>
+                            </div>
+                            <span class="vf-arrow">──►</span>
+                            <div class="vf-node">
+                                <span class="vf-icon">📊</span>
+                                <span class="vf-title">Ranking IA</span>
+                                <span class="vf-sub mono">Async Score</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="v-project-body">
+                        <h3 class="v-project-title serif">Sistema Inteligente de Evaluación de CVs</h3>
+                        <p class="v-project-desc">
+                            Solución escalable para el procesamiento asíncrono y ranking automatizado de candidatos mediante IA, integrando extracción documental estructurada con <strong>AWS Textract</strong> y análisis con <strong>Spring AI</strong>.
+                        </p>
+
+                        <div class="progress-split">
+                            <div class="prog-col">
+                                <span class="prog-badge badge-done mono">✓ IMPLEMENTADO</span>
+                                <ul>
+                                    <li>Extracción estructurada de CVs (PDF/Word) con AWS Textract.</li>
+                                    <li>Integración con Spring AI (OpenAI/Claude) para evaluación técnica.</li>
+                                    <li>Flujo base de procesamiento asíncrono.</li>
+                                </ul>
+                            </div>
+                            <div class="prog-col">
+                                <span class="prog-badge badge-wip mono">⚡ EN DESARROLLO</span>
+                                <ul>
+                                    <li>Motor de ranking comparativo multi-vacante y métricas avanzadas.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="v-project-actions">
+                            <button type="button" class="btn-expand mono" data-expand="details-proj1">
+                                <span>+ Ver decisiones arquitectónicas</span>
+                            </button>
+
+                            <a href="https://github.com/alexander2604gg/cv-project-backend" target="_blank" rel="noopener noreferrer" class="repo-btn mono">
+                                <i class="devicon-github-original"></i>
+                                <span>Repositorio GitHub ↗</span>
+                            </a>
+                        </div>
+
+                        <div id="details-proj1" class="expandable-details hidden">
+                            <p><strong>Decisiones técnicas:</strong> Se desacopló la subida documental del análisis LLM mediante procesamiento asíncrono para evitar timeouts HTTP cuando se procesan lotes de currículums. AWS Textract normaliza el contenido antes de construir el prompt estructurado en Spring AI.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: ReactiveLogSentinel AI -->
+                <article class="v-project-card">
+                    <div class="v-project-graphic graphic-pastel">
+                        <div class="graphic-top-badges">
+                            <span class="status-chip chip-done mono">✓ FUNCIONAL END-TO-END</span>
+                            <span class="mono graphic-stack-label">SPRING WEBFLUX + HEXAGONAL</span>
+                        </div>
+
+                        <div class="visual-flow-nodes">
+                            <div class="vf-node">
+                                <span class="vf-icon">📡</span>
+                                <span class="vf-title">Sinks.Many</span>
+                                <span class="vf-sub mono">Hot Stream Bus</span>
+                            </div>
+                            <span class="vf-arrow">──►</span>
+                            <div class="vf-node vf-highlight">
+                                <span class="vf-icon">⏱️</span>
+                                <span class="vf-title">bufferTimeout</span>
+                                <span class="vf-sub mono">Ventana 5s</span>
+                            </div>
+                            <span class="vf-arrow">──►</span>
+                            <div class="vf-node vf-highlight">
+                                <span class="vf-icon">🗄️</span>
+                                <span class="vf-title">R2DBC + IA</span>
+                                <span class="vf-sub mono">Catálogo + OpenAI</span>
+                            </div>
+                            <span class="vf-arrow">──►</span>
+                            <div class="vf-node">
+                                <span class="vf-icon">🖥️</span>
+                                <span class="vf-title">Radar SSE</span>
+                                <span class="vf-sub mono">Live Inspector</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="v-project-body">
+                        <h3 class="v-project-title serif">ReactiveLogSentinel AI — Motor Reactivo de Incidentes</h3>
+                        <p class="v-project-desc">
+                            Plataforma reactiva no bloqueante en <strong>Arquitectura Hexagonal</strong> que ingesta logs en tiempo real, agrupa ráfagas de errores cada 5 segundos y genera diagnósticos de causa raíz con <strong>Spring AI</strong>.
+                        </p>
+
+                        <div class="progress-split">
+                            <div class="prog-col">
+                                <span class="prog-badge badge-done mono">✓ IMPLEMENTADO</span>
+                                <ul>
+                                    <li>Bus reactivo <code>Sinks.Many</code> con doble canal Server-Sent Events (SSE).</li>
+                                    <li>Agrupación <code>.bufferTimeout(5, 5s)</code> y enriquecimiento R2DBC sin N+1.</li>
+                                    <li>Resiliencia (<code>timeout</code>, <code>retryWhen</code>, <code>onErrorResume</code>) y Radar UI.</li>
+                                </ul>
+                            </div>
+                            <div class="prog-col">
+                                <span class="prog-badge badge-done mono">✓ ARQUITECTURA</span>
+                                <ul>
+                                    <li>Separación estricta de Dominio, Puertos, Adaptadores y Mappers.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="v-project-actions">
+                            <button type="button" class="btn-expand mono" data-expand="details-proj2">
+                                <span>+ Ver decisiones arquitectónicas</span>
+                            </button>
+
+                            <a href="https://github.com/alexander2604gg" target="_blank" rel="noopener noreferrer" class="repo-btn mono">
+                                <i class="devicon-github-original"></i>
+                                <span>Ver en GitHub ↗</span>
+                            </a>
+                        </div>
+
+                        <div id="details-proj2" class="expandable-details hidden">
+                            <p><strong>Decisiones técnicas:</strong> En lugar de invocar al LLM por cada log de error, el operador <code>bufferTimeout</code> consolida las ráfagas de 5 segundos y cruza los microservicios afectados con el catálogo en R2DBC mediante una única consulta batch <code>WHERE IN</code>.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================
+         CAPÍTULO 04: FORMACIÓN Y CERTIFICACIONES (Fondo: Alabastro #FAF8F5)
+         =================================================================== -->
+    <section id="cap-formacion" class="chapter chapter-alabaster">
+        <div class="container">
+            <div class="chapter-header">
+                <span class="chapter-num mono">CAPÍTULO 04 / FORMACIÓN &amp; CERTIFICACIONES</span>
+                <h2 class="chapter-title">Credenciales Académicas</h2>
+            </div>
+
+            <div class="badges-strip">
+                <article class="badge-card badge-highlight">
+                    <div class="badge-icon-box">🎓</div>
+                    <div class="badge-info">
+                        <span class="badge-year mono">2021 — 2025</span>
+                        <h3 class="badge-name">Bachiller en Ingeniería de Sistemas</h3>
+                        <p class="badge-org">Universidad Nacional de Trujillo (UNT)</p>
+                    </div>
+                </article>
+
+                <article class="badge-card badge-aws">
+                    <div class="badge-icon-box">
+                        <i class="devicon-amazonwebservices-plain-wordmark colored"></i>
+                    </div>
+                    <div class="badge-info">
+                        <span class="badge-year mono">CERTIFICACIÓN OFICIAL • 2026</span>
+                        <h3 class="badge-name">AWS Certified AI Practitioner (AIF-C01)</h3>
+                        <p class="badge-org">Amazon Web Services (AWS)</p>
+                    </div>
+                </article>
+
+                <article class="badge-card">
+                    <div class="badge-icon-box">
+                        <i class="devicon-spring-original colored"></i>
+                    </div>
+                    <div class="badge-info">
+                        <span class="badge-year mono">ESPECIALIZACIÓN • 2024</span>
+                        <h3 class="badge-name">Certificación de Spring Security</h3>
+                        <p class="badge-org">TodoCode Academy</p>
+                    </div>
+                </article>
+
+                <article class="badge-card">
+                    <div class="badge-icon-box">🌐</div>
+                    <div class="badge-info">
+                        <span class="badge-year mono">2018 — 2023</span>
+                        <h3 class="badge-name">Inglés Nivel Avanzado (Certificado)</h3>
+                        <p class="badge-org">Centro Peruano Americano “El Cultural”</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-flex">
+            <div>
+                <h2 class="footer-heading serif">Alexander Saul Huamanchumo Gordillo</h2>
+                <p class="footer-meta mono">Backend Developer • Trujillo, Perú • +51 977 107 358</p>
+            </div>
+
+            <div class="footer-cta-group">
+                <a href="mailto:alexandersaul2604@gmail.com" class="footer-pill mono">alexandersaul2604@gmail.com</a>
+                <a href="https://www.linkedin.com/in/alexhuamanchumo" target="_blank" rel="noopener noreferrer" class="footer-pill mono">LinkedIn ↗</a>
+                <a href="https://github.com/alexander2604gg" target="_blank" rel="noopener noreferrer" class="footer-pill mono">GitHub ↗</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/main.js?v=3"></script>
+</body>
+</html>

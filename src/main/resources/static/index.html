@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReactiveLogSentinel — SRE Radar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css?v=6">
+</head>
+<body>
+    <div class="radar-shell">
+        <!-- Top Telemetry Bar -->
+        <header class="telemetry-bar">
+            <div class="brand-cluster">
+                <div class="radar-mark">
+                    <span class="radar-core"></span>
+                </div>
+                <div class="brand-copy">
+                    <span class="brand-eyebrow">REACTIVE SRE OBSERVABILITY ENGINE</span>
+                    <h1 class="brand-name">ReactiveLogSentinel</h1>
+                </div>
+                <div id="sseStatusBadge" class="stream-pill">
+                    <span class="stream-dot"></span>
+                    <span id="sseStatusText">SINCRONIZANDO...</span>
+                </div>
+            </div>
+
+            <div class="telemetry-counters">
+                <div class="counter-box">
+                    <span class="counter-label">VENTANA REACTIVA</span>
+                    <span class="counter-val mono">5s / 5 logs</span>
+                </div>
+                <div class="counter-divider"></div>
+                <div class="counter-box">
+                    <span class="counter-label">LOGS EN STREAM</span>
+                    <span id="metricTotal" class="counter-val mono">0</span>
+                </div>
+                <div class="counter-box">
+                    <span class="counter-label">WARN</span>
+                    <span id="metricWarns" class="counter-val mono c-warn">0</span>
+                </div>
+                <div class="counter-box">
+                    <span class="counter-label">ERROR</span>
+                    <span id="metricErrors" class="counter-val mono c-error">0</span>
+                </div>
+                <div class="counter-divider"></div>
+                <div class="counter-box">
+                    <span class="counter-label">INCIDENTES ABIERTOS</span>
+                    <span id="metricOpenIncidents" class="counter-val mono c-ai">0</span>
+                </div>
+                <div class="counter-box">
+                    <span class="counter-label">RESUELTOS</span>
+                    <span id="metricResolvedIncidents" class="counter-val mono c-ok">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Compact Incident Clusters Strip (Collapsed by default) -->
+        <section class="clusters-section" aria-label="Incidentes detectados">
+            <div class="section-bar">
+                <div class="section-bar-left">
+                    <span class="section-tag">BUFFER_TIMEOUT(5, 5s)</span>
+                    <h2 class="section-heading">Clústeres de Incidentes Detectados</h2>
+                    <span class="section-hint">Haz clic en cualquier incidente o en el chip de un log para abrir el Inspector IA</span>
+                </div>
+                <div class="segmented-control" id="incidentFilters">
+                    <button type="button" class="seg-btn active" data-status="ALL">Todos</button>
+                    <button type="button" class="seg-btn" data-status="OPEN">Abiertos</button>
+                    <button type="button" class="seg-btn" data-status="RESOLVED">Resueltos</button>
+                </div>
+            </div>
+
+            <div id="incidentsStrip" class="incidents-strip">
+                <div id="emptyIncidentsState" class="strip-empty">
+                    <span>Sin incidentes activos en este momento. Cuando entren logs <code>WARN</code> o <code>ERROR</code>, Reactor los agrupará durante 5 segundos y creará un clúster aquí.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Unified Live Log Timeline (with direct Incident linkage per row) -->
+        <section class="timeline-section" aria-label="Línea de tiempo de logs">
+            <div class="section-bar">
+                <div class="section-bar-left">
+                    <span class="section-tag">SINKS.MANY MULTICAST</span>
+                    <h2 class="section-heading">Línea de Tiempo de Logs en Vivo</h2>
+                </div>
+
+                <div class="timeline-controls">
+                    <div class="segmented-control" id="logFilters">
+                        <button type="button" class="seg-btn log-filter-btn active" data-filter="ALL">Todos</button>
+                        <button type="button" class="seg-btn log-filter-btn" data-filter="ERROR">ERROR</button>
+                        <button type="button" class="seg-btn log-filter-btn" data-filter="WARN">WARN</button>
+                        <button type="button" class="seg-btn log-filter-btn" data-filter="INFO">INFO</button>
+                    </div>
+                    <button type="button" id="clearConsoleBtn" class="ghost-btn">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="timeline-table-header">
+                <span>HORA</span>
+                <span>NIVEL</span>
+                <span>MICROSERVICIO</span>
+                <span>HTTP / LATENCIA</span>
+                <span>MENSAJE DEL EVENTO</span>
+                <span class="col-right">CORRELACIÓN IA</span>
+            </div>
+
+            <div id="logFeedContainer" class="timeline-feed">
+                <div id="emptyState" class="timeline-empty">
+                    <div class="radar-spinner"></div>
+                    <p>Escuchando <code>GET /api/logs/stream</code> en tiempo real...</p>
+                    <span>Envía un log a <code>POST /api/logs/ingest</code> desde Postman para ver cómo se correlaciona automáticamente con su diagnóstico de IA.</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Slide-Over AI Inspector Drawer (On-Demand Detail View) -->
+    <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+    <aside id="inspectorDrawer" class="inspector-drawer hidden" aria-label="Inspector de Incidente IA">
+        <div class="drawer-topbar">
+            <div class="drawer-title-group">
+                <span id="drawerIncidentId" class="drawer-id mono">INCIDENTE #1</span>
+                <span id="drawerStatusBadge" class="status-tag OPEN">OPEN</span>
+                <span id="drawerSeverityBadge" class="sev-tag CRITICAL">CRITICAL</span>
+            </div>
+            <div class="drawer-actions">
+                <button type="button" id="drawerResolveBtn" class="resolve-action-btn">
+                    ✓ Marcar como Resuelto
+                </button>
+                <button type="button" id="closeDrawerBtn" class="close-drawer-btn" title="Cerrar (Esc)">
+                    ✕
+                </button>
+            </div>
+        </div>
+
+        <div class="drawer-body">
+            <!-- Metadata Grid from SERVICE_CATALOG -->
+            <div class="drawer-meta-grid">
+                <div class="meta-cell">
+                    <span class="meta-label">MICROSERVICIO PRINCIPAL</span>
+                    <span id="drawerService" class="meta-value mono">-</span>
+                </div>
+                <div class="meta-cell">
+                    <span class="meta-label">EQUIPO RESPONSABLE (CATALOG)</span>
+                    <span id="drawerTeam" class="meta-value">-</span>
+                </div>
+                <div class="meta-cell">
+                    <span class="meta-label">INGENIERO DE GUARDIA</span>
+                    <span id="drawerEmail" class="meta-value mono">-</span>
+                </div>
+                <div class="meta-cell">
+                    <span class="meta-label">RÁFAGA CAPTURADA (5s)</span>
+                    <span id="drawerBurstMeta" class="meta-value mono">-</span>
+                </div>
+            </div>
+
+            <!-- Associated Logs that triggered this Incident -->
+            <div class="drawer-section">
+                <div class="drawer-section-header">
+                    <span class="drawer-section-title">📌 Logs Asociados a este Incidente</span>
+                    <span id="drawerLogCountBadge" class="mono-pill">1 evento</span>
+                </div>
+                <div id="drawerAssociatedLogs" class="associated-logs-list"></div>
+            </div>
+
+            <!-- AI Root Cause Diagnosis (Markdown rendered cleanly) -->
+            <div class="drawer-section">
+                <div class="drawer-section-header">
+                    <span class="drawer-section-title">🤖 Diagnóstico SRE Generado por IA</span>
+                    <span class="mono-pill ai-accent">OpenAI GPT-4o-mini</span>
+                </div>
+                <div id="drawerAiMarkdown" class="drawer-markdown"></div>
+            </div>
+        </div>
+    </aside>
+
+    <script src="/js/app.js?v=6"></script>
+</body>
+</html>
